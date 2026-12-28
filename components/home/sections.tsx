@@ -80,7 +80,7 @@ export function QualitySection() {
   return (
     <section className="bg-secondary py-24 md:py-32">
       <div className="mx-auto grid max-w-7xl gap-14 px-6 lg:grid-cols-12 lg:gap-20 lg:px-10">
-        <div className="flex flex-col gap-10 lg:col-span-5">
+        <div className="flex min-w-0 flex-col gap-10 lg:col-span-5">
           <SectionHeading
             eyebrow="Quality Assurance"
             title="Quality Is Built Into Every Process."
@@ -95,13 +95,13 @@ export function QualitySection() {
             </div>
           </Reveal>
         </div>
-        <div className="flex flex-col gap-10 lg:col-span-7">
+        <div className="flex min-w-0 flex-col gap-10 lg:col-span-7">
           <ol className="flex flex-col border-t border-navy/15">
             {qualityChecks.map((q, i) => (
-              <Reveal as="li" key={q.name} delay={i * 0.06} className="group grid grid-cols-[3rem_1fr] gap-4 border-b border-navy/15 py-6 md:grid-cols-[4rem_1fr_1fr] md:items-baseline">
+              <Reveal as="li" key={q.name} delay={i * 0.06} className="group grid grid-cols-[2.5rem_1fr] gap-3 border-b border-navy/15 py-6 md:grid-cols-[4rem_1fr_1fr] md:items-baseline md:gap-4">
                 <span className="font-mono text-sm text-primary">{String(i + 1).padStart(2, '0')}</span>
-                <h3 className="text-xl font-bold text-navy transition-colors group-hover:text-primary">{q.name}</h3>
-                <p className="col-start-2 text-sm leading-relaxed text-muted-foreground md:col-start-3">{q.description}</p>
+                <h3 className="min-w-0 text-xl font-bold text-navy transition-colors group-hover:text-primary">{q.name}</h3>
+                <p className="col-start-2 min-w-0 text-sm leading-relaxed text-muted-foreground md:col-start-3">{q.description}</p>
               </Reveal>
             ))}
           </ol>
@@ -199,25 +199,36 @@ export function WhySection() {
 
 export function ClienteleSection() {
   return (
-    <section className="border-t border-border bg-secondary/40 py-24">
+    <section className="overflow-hidden border-t border-border bg-secondary/40 py-24">
       <div className="mx-auto flex max-w-7xl flex-col gap-12 px-6 lg:px-10">
         <SectionHeading
           eyebrow="Esteemed Clients"
           title="Trusted by Leading Power & Transformer Companies."
           description="Supplying transformer radiators, corrugated tanks and components to industry leaders across India and global export markets."
         />
-        <ul className="flex flex-wrap justify-center gap-4">
-          {clients.map((client, i) => (
-            <Reveal
-              as="li"
-              key={client.name}
-              delay={(i % 5) * 0.04}
-              className="group flex w-[calc(50%-0.5rem)] flex-col items-center justify-between gap-4 border border-border bg-white p-6 text-center transition-all duration-300 hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-lg hover:shadow-navy/5 sm:w-[calc(33.333%-0.7rem)] lg:w-[calc(20%-0.8rem)]"
+      </div>
+
+      {/* Smooth infinite marquee on desktop/motion, pauses on hover */}
+      <div className="group/marquee relative mt-12">
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-y-0 left-0 z-10 w-16 bg-gradient-to-r from-[#f8fafc] to-transparent sm:w-28"
+        />
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-y-0 right-0 z-10 w-16 bg-gradient-to-l from-[#f8fafc] to-transparent sm:w-28"
+        />
+        <div className="animate-marquee flex w-max gap-5 px-2.5">
+          {[...clients, ...clients].map((client, idx) => (
+            <div
+              key={`${client.name}-${idx}`}
+              aria-hidden={idx >= clients.length}
+              className="group flex w-56 shrink-0 flex-col items-center justify-between gap-4 border border-border bg-white p-6 text-center transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-xl hover:shadow-navy/10"
             >
               <div className="flex h-16 w-full items-center justify-center">
                 <img
                   src={client.logo}
-                  alt={client.name}
+                  alt={idx < clients.length ? client.name : ''}
                   loading="lazy"
                   className="max-h-14 max-w-full object-contain transition-transform duration-300 group-hover:scale-105"
                 />
@@ -225,9 +236,9 @@ export function ClienteleSection() {
               <span className="text-[11px] font-semibold uppercase tracking-[0.08em] text-muted-foreground transition-colors group-hover:text-navy">
                 {client.name}
               </span>
-            </Reveal>
+            </div>
           ))}
-        </ul>
+        </div>
       </div>
     </section>
   )

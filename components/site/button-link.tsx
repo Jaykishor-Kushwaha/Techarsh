@@ -15,8 +15,8 @@ export type ButtonVariant = keyof typeof variants
 
 export const buttonClass = (variant: ButtonVariant = 'primary', className?: string) =>
   cn(
-    'group inline-flex whitespace-nowrap items-center justify-center gap-3 rounded-sm text-xs font-semibold uppercase tracking-[0.16em] transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring',
-    variant !== 'text' && 'h-12 px-6',
+    'group inline-flex max-w-full items-center justify-center gap-3 rounded-sm text-center text-xs font-semibold uppercase tracking-[0.14em] transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring sm:whitespace-nowrap sm:tracking-[0.16em]',
+    variant !== 'text' && 'min-h-12 px-5 py-3 sm:px-6',
     variants[variant],
     className,
   )

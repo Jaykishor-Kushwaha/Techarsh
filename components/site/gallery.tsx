@@ -17,7 +17,7 @@ export function Gallery({ images }: { images: { src: string; alt: string; captio
     <div className="grid auto-rows-[220px] grid-cols-1 gap-3 md:auto-rows-[260px] md:grid-cols-6">
       {images.map((img, i) => (
         <Reveal key={img.src + i} delay={(i % 3) * 0.06} className={cn('group relative overflow-hidden bg-secondary', layout[i % layout.length])}>
-          <figure className="h-full">
+          <figure className="relative h-full w-full">
             <Image
               src={img.src || '/placeholder.svg'}
               alt={img.alt}

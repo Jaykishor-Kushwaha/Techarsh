@@ -18,13 +18,13 @@ export function Intro() {
               className="object-cover"
             />
           </div>
-          <div className="absolute -bottom-8 right-0 flex max-w-xs items-start gap-4 bg-navy p-6 text-navy-foreground md:-right-8">
+          <Reveal delay={0.18} className="absolute -bottom-8 right-0 flex max-w-xs items-start gap-4 bg-navy p-6 text-navy-foreground shadow-2xl shadow-navy/25 md:-right-8">
             <Factory className="mt-0.5 size-6 shrink-0 text-brand-accent" aria-hidden />
             <div className="flex flex-col gap-1">
               <p className="font-heading text-base font-bold">In-house manufacturing</p>
               <p className="text-sm leading-relaxed text-navy-foreground/70">Forming, welding, finishing and inspection under one roof.</p>
             </div>
-          </div>
+          </Reveal>
         </Reveal>
         <Reveal delay={0.1} className="flex flex-col gap-7 lg:col-span-6">
           <Eyebrow>About Techarsh — Since 2007</Eyebrow>
