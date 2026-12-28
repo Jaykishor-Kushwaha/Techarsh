@@ -26,7 +26,7 @@ export function Hero() {
   })
 
   return (
-    <section ref={ref} className="relative isolate flex min-h-svh flex-col justify-end overflow-hidden bg-navy">
+    <section ref={ref} className="relative isolate flex min-h-[calc(100svh-5rem)] flex-col justify-end overflow-hidden bg-navy">
       <motion.div
         style={reduce ? undefined : { y: bgY }}
         className="absolute inset-0 -z-20"

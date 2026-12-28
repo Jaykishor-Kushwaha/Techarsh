@@ -42,7 +42,8 @@ export function Header() {
     <>
       <header
         className={cn(
-          'fixed inset-x-0 top-0 z-50 border-b border-border bg-background/95 backdrop-blur-md transition-shadow duration-300',
+          'top-0 z-50 border-b border-border bg-background/95 backdrop-blur-md transition-shadow duration-300',
+          mobileOpen ? 'relative xl:sticky' : 'sticky',
           (scrolled || open !== null) && 'shadow-sm shadow-navy/5',
         )}
       onMouseLeave={() => {
@@ -183,10 +184,7 @@ export function Header() {
             transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
             className="overflow-hidden border-t border-border bg-background/98 shadow-xl shadow-navy/10 xl:hidden"
           >
-            <nav
-              aria-label="Mobile"
-              className="max-h-[calc(100dvh-5.5rem)] touch-pan-y overflow-y-auto overscroll-contain px-4 py-3"
-            >
+            <nav aria-label="Mobile" className="px-4 py-3">
               <ul className="flex flex-col overflow-hidden rounded-sm bg-brand-green text-white">
                 {mainNav.map((item) => (
                   <li key={item.label} className="border-b border-white/20 last:border-b-0">
