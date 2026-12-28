@@ -23,11 +23,11 @@ const productLinks = [
 function FooterList({ title, links }: { title: string; links: { label: string; href: string }[] }) {
   return (
     <div className="flex flex-col gap-5">
-      <h2 className="text-xs font-semibold uppercase tracking-[0.2em] text-brand-accent">{title}</h2>
+      <h2 className="text-xs font-semibold uppercase tracking-[0.2em] text-primary">{title}</h2>
       <ul className="flex flex-col gap-3">
         {links.map((l) => (
           <li key={l.href}>
-            <Link href={l.href} className="text-sm text-navy-foreground/70 transition-colors hover:text-navy-foreground">
+            <Link href={l.href} className="text-sm text-muted-foreground transition-colors hover:text-navy">
               {l.label}
             </Link>
           </li>
@@ -39,11 +39,11 @@ function FooterList({ title, links }: { title: string; links: { label: string; h
 
 export function Footer() {
   return (
-    <footer className="bg-navy text-navy-foreground">
+    <footer className="border-t border-border bg-secondary text-navy">
       <div className="mx-auto grid max-w-7xl gap-12 px-6 py-20 md:grid-cols-2 lg:grid-cols-12 lg:px-10">
         <div className="flex flex-col gap-6 lg:col-span-4">
-          <Logo tone="light" />
-          <p className="max-w-sm text-sm leading-relaxed text-navy-foreground/70">{company.description}</p>
+          <Logo />
+          <p className="max-w-sm text-sm leading-relaxed text-muted-foreground">{company.description}</p>
         </div>
         <div className="lg:col-span-2">
           <FooterList title="Quick Links" links={quickLinks} />
@@ -52,22 +52,22 @@ export function Footer() {
           <FooterList title="Products" links={productLinks} />
         </div>
         <div className="flex flex-col gap-5 lg:col-span-3">
-          <h2 className="text-xs font-semibold uppercase tracking-[0.2em] text-brand-accent">Contact</h2>
-          <ul className="flex flex-col gap-4 text-sm text-navy-foreground/70">
+          <h2 className="text-xs font-semibold uppercase tracking-[0.2em] text-primary">Contact</h2>
+          <ul className="flex flex-col gap-4 text-sm text-muted-foreground">
             <li>
-              <a href={`mailto:${company.email}`} className="flex items-start gap-3 hover:text-navy-foreground">
-                <Mail className="mt-0.5 size-4 shrink-0" aria-hidden />
+              <a href={`mailto:${company.email}`} className="flex items-start gap-3 transition-colors hover:text-navy">
+                <Mail className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden />
                 {company.email}
               </a>
             </li>
             <li>
-              <a href={company.phoneHref} className="flex items-start gap-3 hover:text-navy-foreground">
-                <Phone className="mt-0.5 size-4 shrink-0" aria-hidden />
+              <a href={company.phoneHref} className="flex items-start gap-3 transition-colors hover:text-navy">
+                <Phone className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden />
                 {company.phone}
               </a>
             </li>
             <li className="flex items-start gap-3">
-              <MapPin className="mt-0.5 size-4 shrink-0" aria-hidden />
+              <MapPin className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden />
               <address className="not-italic">
                 {company.address.line1}, {company.address.city} - {company.address.postalCode}, {company.address.region}, {company.address.country}
               </address>
@@ -77,17 +77,17 @@ export function Footer() {
                 href={company.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-start gap-3 hover:text-navy-foreground"
+                className="flex items-start gap-3 transition-colors hover:text-navy"
               >
-                <ExternalLink className="mt-0.5 size-4 shrink-0" aria-hidden />
+                <ExternalLink className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden />
                 LinkedIn
               </a>
             </li>
           </ul>
         </div>
       </div>
-      <div className="border-t border-navy-foreground/10">
-        <div className="mx-auto flex max-w-7xl flex-col gap-3 px-6 py-6 text-xs text-navy-foreground/50 md:flex-row md:justify-between lg:px-10">
+      <div className="bg-navy text-navy-foreground">
+        <div className="mx-auto flex max-w-7xl flex-col gap-3 px-6 py-6 text-xs text-navy-foreground/70 md:flex-row md:justify-between lg:px-10">
           <p>
             {'© '}
             {new Date().getFullYear()} {company.legalName}. All rights reserved.

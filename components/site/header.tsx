@@ -34,17 +34,21 @@ export function Header() {
 
   useEffect(() => {
     document.body.style.overflow = mobileOpen ? 'hidden' : ''
+    return () => {
+      document.body.style.overflow = ''
+    }
   }, [mobileOpen])
 
-  const solid = scrolled || open !== null
+  const solid = true
   const isActive = (href: string) => (href === '/' ? pathname === '/' : pathname.startsWith(href))
 
   return (
-    <header
-      className={cn(
-        'fixed inset-x-0 top-0 z-50 transition-colors duration-300',
-        solid ? 'border-b border-border bg-background/95 backdrop-blur' : 'bg-transparent',
-      )}
+    <>
+      <header
+        className={cn(
+          'fixed inset-x-0 top-0 z-50 border-b border-border bg-background/95 backdrop-blur-md transition-shadow duration-300',
+          (scrolled || open !== null) && 'shadow-sm shadow-navy/5',
+        )}
       onMouseLeave={() => {
         setOpen(null)
         setOpenSub(null)
@@ -161,85 +165,102 @@ export function Header() {
           </button>
         </div>
       </div>
-
-      <AnimatePresence>
-        {mobileOpen && (
-          <motion.div
-            role="dialog"
-            aria-modal="true"
-            aria-label="Menu"
-            initial={reduce ? false : { x: '100%' }}
-            animate={{ x: 0 }}
-            exit={{ x: '100%' }}
-            transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-            className="fixed inset-0 z-50 flex flex-col bg-navy text-navy-foreground xl:hidden"
-          >
-            <div className="flex h-20 items-center justify-between px-6">
-              <Logo tone="light" />
-              <button
-                type="button"
-                aria-label="Close menu"
-                className="grid size-11 place-items-center"
-                onClick={() => setMobileOpen(false)}
-              >
-                <X className="size-6" aria-hidden />
-              </button>
-            </div>
-            <nav aria-label="Mobile" className="flex-1 overflow-y-auto px-6 pb-10">
-              <ul className="flex flex-col">
-                {mainNav.map((item) => (
-                  <li key={item.label} className="border-b border-navy-foreground/10">
-                    <div className="flex items-center justify-between">
-                      <Link href={item.href} className="flex-1 py-4 font-heading text-2xl font-semibold">
-                        {item.label}
-                      </Link>
-                      {item.children && (
-                        <button
-                          type="button"
-                          aria-expanded={mobileSection === item.label}
-                          aria-label={`Toggle ${item.label} submenu`}
-                          className="grid size-11 place-items-center"
-                          onClick={() => setMobileSection(mobileSection === item.label ? null : item.label)}
-                        >
-                          <ChevronDown
-                            className={cn('size-5 transition-transform', mobileSection === item.label && 'rotate-180')}
-                            aria-hidden
-                          />
-                        </button>
-                      )}
-                    </div>
-                    {item.children && mobileSection === item.label && (
-                      <ul className="flex flex-col gap-1 pb-4">
-                        {item.children.map((child) => (
-                          <li key={child.href}>
-                            <Link href={child.href} className="block py-2 text-base text-navy-foreground/70">
-                              {child.label}
-                            </Link>
-                            {child.children && (
-                              <ul className="ml-4 flex flex-col gap-1 border-l border-navy-foreground/15 pl-4">
-                                {child.children.map((grandchild) => (
-                                  <li key={grandchild.href}>
-                                    <Link href={grandchild.href} className="block py-1.5 text-sm text-navy-foreground/60">
-                                      {grandchild.label}
-                                    </Link>
-                                  </li>
-                                ))}
-                              </ul>
-                            )}
-                          </li>
-                        ))}
-                      </ul>
-                    )}
-                  </li>
-                ))}
-              </ul>
-              <Link href="/contact#quote" className={buttonClass('primary', 'mt-8 w-full')}>
-                Request a Quote
-              </Link>
-            </nav>
-          </motion.div>
-        )}
-      </AnimatePresence>
     </header>
+
+    <AnimatePresence>
+      {mobileOpen && (
+        <motion.div
+          role="dialog"
+          aria-modal="true"
+          aria-label="Menu"
+          initial={reduce ? false : { x: '100%' }}
+          animate={{ x: 0 }}
+          exit={{ x: '100%' }}
+          transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+          className="fixed inset-0 z-[60] flex h-dvh flex-col bg-background text-navy xl:hidden"
+        >
+          <div className="flex h-20 shrink-0 items-center justify-between border-b border-border px-6">
+            <Logo />
+            <button
+              type="button"
+              aria-label="Close menu"
+              className="grid size-11 place-items-center text-navy"
+              onClick={() => setMobileOpen(false)}
+            >
+              <X className="size-6" aria-hidden />
+            </button>
+          </div>
+          <nav aria-label="Mobile" className="flex-1 overflow-y-auto overscroll-contain px-6 pt-2 pb-10">
+            <ul className="flex flex-col">
+              {mainNav.map((item) => (
+                <li key={item.label} className="border-b border-border">
+                  <div className="flex items-center justify-between">
+                    <Link
+                      href={item.href}
+                      onClick={() => setMobileOpen(false)}
+                      className="flex-1 py-4 font-heading text-xl font-semibold text-navy"
+                    >
+                      {item.label}
+                    </Link>
+                    {item.children && (
+                      <button
+                        type="button"
+                        aria-expanded={mobileSection === item.label}
+                        aria-label={`Toggle ${item.label} submenu`}
+                        className="grid size-11 place-items-center text-navy"
+                        onClick={() => setMobileSection(mobileSection === item.label ? null : item.label)}
+                      >
+                        <ChevronDown
+                          className={cn('size-5 transition-transform', mobileSection === item.label && 'rotate-180')}
+                          aria-hidden
+                        />
+                      </button>
+                    )}
+                  </div>
+                  {item.children && mobileSection === item.label && (
+                    <ul className="flex flex-col gap-1 pb-4">
+                      {item.children.map((child) => (
+                        <li key={child.href}>
+                          <Link
+                            href={child.href}
+                            onClick={() => setMobileOpen(false)}
+                            className="block py-2 text-base font-medium text-muted-foreground hover:text-primary"
+                          >
+                            {child.label}
+                          </Link>
+                          {child.children && (
+                            <ul className="ml-4 flex flex-col gap-1 border-l border-border pl-4">
+                              {child.children.map((grandchild) => (
+                                <li key={grandchild.href}>
+                                  <Link
+                                    href={grandchild.href}
+                                    onClick={() => setMobileOpen(false)}
+                                    className="block py-1.5 text-sm text-muted-foreground hover:text-primary"
+                                  >
+                                    {grandchild.label}
+                                  </Link>
+                                </li>
+                              ))}
+                            </ul>
+                          )}
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </li>
+              ))}
+            </ul>
+            <Link
+              href="/contact#quote"
+              onClick={() => setMobileOpen(false)}
+              className={buttonClass('primary', 'mt-8 w-full')}
+            >
+              Request a Quote
+            </Link>
+          </nav>
+        </motion.div>
+      )}
+    </AnimatePresence>
+    </>
   )
 }
