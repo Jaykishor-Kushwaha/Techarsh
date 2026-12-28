@@ -125,20 +125,28 @@ export function Header() {
                               </span>
                               {child.children && <ChevronRight className="size-4 shrink-0 text-muted-foreground" aria-hidden />}
                             </Link>
-                            {child.children && openSub === child.label && (
-                              <ul className="absolute top-0 left-full w-60 border border-border bg-background py-2 shadow-xl shadow-navy/10">
-                                {child.children.map((grandchild) => (
-                                  <li key={grandchild.href}>
-                                    <Link
-                                      href={grandchild.href}
-                                      className="block border-l-2 border-transparent px-5 py-2.5 text-sm font-medium text-navy transition-colors hover:border-brand-accent hover:bg-secondary"
-                                    >
-                                      {grandchild.label}
-                                    </Link>
-                                  </li>
-                                ))}
-                              </ul>
-                            )}
+                            <AnimatePresence>
+                              {child.children && openSub === child.label && (
+                                <motion.ul
+                                  initial={reduce ? false : { opacity: 0, x: -6 }}
+                                  animate={{ opacity: 1, x: 0 }}
+                                  exit={{ opacity: 0, x: -6 }}
+                                  transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
+                                  className="absolute top-0 left-full w-60 border border-border bg-background py-2 shadow-xl shadow-navy/10"
+                                >
+                                  {child.children.map((grandchild) => (
+                                    <li key={grandchild.href}>
+                                      <Link
+                                        href={grandchild.href}
+                                        className="block border-l-2 border-transparent px-5 py-2.5 text-sm font-medium text-navy transition-colors hover:border-brand-accent hover:bg-secondary"
+                                      >
+                                        {grandchild.label}
+                                      </Link>
+                                    </li>
+                                  ))}
+                                </motion.ul>
+                              )}
+                            </AnimatePresence>
                           </li>
                         ))}
                       </ul>
@@ -190,7 +198,10 @@ export function Header() {
               <X className="size-6" aria-hidden />
             </button>
           </div>
-          <nav aria-label="Mobile" className="flex-1 overflow-y-auto overscroll-contain px-6 pt-1 pb-6">
+          <nav
+            aria-label="Mobile"
+            className="flex-1 touch-pan-y overflow-y-auto overscroll-contain px-6 pt-1 pb-8"
+          >
             <ul className="flex flex-col">
               {mainNav.map((item) => (
                 <li key={item.label} className="border-b border-border">
@@ -211,42 +222,54 @@ export function Header() {
                         onClick={() => setMobileSection(mobileSection === item.label ? null : item.label)}
                       >
                         <ChevronDown
-                          className={cn('size-5 transition-transform', mobileSection === item.label && 'rotate-180')}
+                          className={cn(
+                            'size-5 transition-transform duration-300 ease-out',
+                            mobileSection === item.label && 'rotate-180',
+                          )}
                           aria-hidden
                         />
                       </button>
                     )}
                   </div>
-                  {item.children && mobileSection === item.label && (
-                    <ul className="flex flex-col gap-1 pb-4">
-                      {item.children.map((child) => (
-                        <li key={child.href}>
-                          <Link
-                            href={child.href}
-                            onClick={() => setMobileOpen(false)}
-                            className="block py-2 text-base font-medium text-muted-foreground hover:text-primary"
-                          >
-                            {child.label}
-                          </Link>
-                          {child.children && (
-                            <ul className="ml-4 flex flex-col gap-1 border-l border-border pl-4">
-                              {child.children.map((grandchild) => (
-                                <li key={grandchild.href}>
-                                  <Link
-                                    href={grandchild.href}
-                                    onClick={() => setMobileOpen(false)}
-                                    className="block py-1.5 text-sm text-muted-foreground hover:text-primary"
-                                  >
-                                    {grandchild.label}
-                                  </Link>
-                                </li>
-                              ))}
-                            </ul>
-                          )}
-                        </li>
-                      ))}
-                    </ul>
-                  )}
+                  <AnimatePresence initial={false}>
+                    {item.children && mobileSection === item.label && (
+                      <motion.ul
+                        key="submenu"
+                        initial={reduce ? false : { height: 0, opacity: 0 }}
+                        animate={{ height: 'auto', opacity: 1 }}
+                        exit={{ height: 0, opacity: 0 }}
+                        transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
+                        className="flex flex-col gap-1 overflow-hidden pb-3"
+                      >
+                        {item.children.map((child) => (
+                          <li key={child.href}>
+                            <Link
+                              href={child.href}
+                              onClick={() => setMobileOpen(false)}
+                              className="block py-2 text-base font-medium text-muted-foreground transition-colors hover:text-primary"
+                            >
+                              {child.label}
+                            </Link>
+                            {child.children && (
+                              <ul className="ml-4 flex flex-col gap-1 border-l border-border pl-4">
+                                {child.children.map((grandchild) => (
+                                  <li key={grandchild.href}>
+                                    <Link
+                                      href={grandchild.href}
+                                      onClick={() => setMobileOpen(false)}
+                                      className="block py-1.5 text-sm text-muted-foreground transition-colors hover:text-primary"
+                                    >
+                                      {grandchild.label}
+                                    </Link>
+                                  </li>
+                                ))}
+                              </ul>
+                            )}
+                          </li>
+                        ))}
+                      </motion.ul>
+                    )}
+                  </AnimatePresence>
                 </li>
               ))}
             </ul>
