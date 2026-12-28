@@ -179,18 +179,18 @@ export function Header() {
           transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
           className="fixed inset-0 z-[60] flex h-dvh flex-col bg-background text-navy xl:hidden"
         >
-          <div className="flex h-20 shrink-0 items-center justify-between border-b border-border px-6">
+          <div className="flex h-16 shrink-0 items-center justify-between border-b border-border px-6">
             <Logo />
             <button
               type="button"
               aria-label="Close menu"
-              className="grid size-11 place-items-center text-navy"
+              className="grid size-10 place-items-center text-navy"
               onClick={() => setMobileOpen(false)}
             >
               <X className="size-6" aria-hidden />
             </button>
           </div>
-          <nav aria-label="Mobile" className="flex-1 overflow-y-auto overscroll-contain px-6 pt-2 pb-10">
+          <nav aria-label="Mobile" className="flex-1 overflow-y-auto overscroll-contain px-6 pt-1 pb-6">
             <ul className="flex flex-col">
               {mainNav.map((item) => (
                 <li key={item.label} className="border-b border-border">
@@ -198,7 +198,7 @@ export function Header() {
                     <Link
                       href={item.href}
                       onClick={() => setMobileOpen(false)}
-                      className="flex-1 py-4 font-heading text-xl font-semibold text-navy"
+                      className="flex-1 py-2.5 font-heading text-lg font-semibold text-navy"
                     >
                       {item.label}
                     </Link>
@@ -207,7 +207,7 @@ export function Header() {
                         type="button"
                         aria-expanded={mobileSection === item.label}
                         aria-label={`Toggle ${item.label} submenu`}
-                        className="grid size-11 place-items-center text-navy"
+                        className="grid size-10 place-items-center text-navy"
                         onClick={() => setMobileSection(mobileSection === item.label ? null : item.label)}
                       >
                         <ChevronDown
@@ -253,7 +253,7 @@ export function Header() {
             <Link
               href="/contact#quote"
               onClick={() => setMobileOpen(false)}
-              className={buttonClass('primary', 'mt-8 w-full')}
+              className={buttonClass('primary', 'mt-5 w-full')}
             >
               Request a Quote
             </Link>
