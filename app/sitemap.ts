@@ -2,6 +2,8 @@ import type { MetadataRoute } from 'next'
 import { products } from '@/lib/products'
 import { siteUrl } from '@/lib/site'
 
+export const dynamic = 'force-static'
+
 export default function sitemap(): MetadataRoute.Sitemap {
   const pages = ['', '/about', '/products', '/manufacturing', '/quality', '/industries', '/resources', '/contact']
   return [

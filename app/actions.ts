@@ -1,5 +1,3 @@
-'use server'
-
 export type InquiryState = {
   status: 'idle' | 'error' | 'received'
   message?: string
@@ -16,7 +14,7 @@ function field(formData: FormData, name: string, max: number) {
   return typeof value === 'string' ? value.trim().slice(0, max) : ''
 }
 
-export async function submitInquiry(_prev: InquiryState, formData: FormData): Promise<InquiryState> {
+export function validateInquiry(formData: FormData): InquiryState {
   const kind = field(formData, 'kind', 20) === 'quote' ? 'quote' : 'contact'
   const name = field(formData, 'name', 120)
   const email = field(formData, 'email', 200)
@@ -41,11 +39,9 @@ export async function submitInquiry(_prev: InquiryState, formData: FormData): Pr
     return { status: 'error', errors, message: 'Please correct the highlighted fields.' }
   }
 
-  // No email or storage service is configured yet, so validated enquiries are not delivered anywhere.
-  // Connect an email provider (e.g. Resend) or a database here to deliver submissions.
   return {
     status: 'received',
     message:
-      'Your enquiry passed validation. Online submission is not yet connected to an email service — please also email us directly so our team receives it.',
+      'Your enquiry is ready. Please click "Send via Email" or email marketing@techarsh.com directly with any attached drawings.',
   }
 }

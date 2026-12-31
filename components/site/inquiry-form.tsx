@@ -1,8 +1,8 @@
 'use client'
 
-import { startTransition, useActionState, useId, useRef, useState } from 'react'
-import { CheckCircle2, FileText, Info, Loader2, Upload, X } from 'lucide-react'
-import { submitInquiry, type InquiryState } from '@/app/actions'
+import { useId, useRef, useState } from 'react'
+import { CheckCircle2, FileText, Info, Upload, X } from 'lucide-react'
+import { validateInquiry, type InquiryState } from '@/app/actions'
 import { company } from '@/lib/site'
 import { products } from '@/lib/products'
 import { cn } from '@/lib/utils'
@@ -52,7 +52,8 @@ export function InquiryForm({
   defaultProduct?: string
   defaultCategory?: 'core' | 'springs'
 }) {
-  const [state, action, pending] = useActionState(submitInquiry, initial)
+  const [state, setState] = useState<InquiryState>(initial)
+  const [mailtoHref, setMailtoHref] = useState<string | null>(null)
   const [files, setFiles] = useState<File[]>([])
   const [dragging, setDragging] = useState(false)
   const inputRef = useRef<HTMLInputElement>(null)
@@ -82,7 +83,33 @@ export function InquiryForm({
       onSubmit={(ev) => {
         ev.preventDefault()
         const data = new FormData(ev.currentTarget)
-        startTransition(() => action(data))
+        const result = validateInquiry(data)
+        setState(result)
+        if (result.status === 'received') {
+          const subject = encodeURIComponent(
+            kind === 'quote'
+              ? `Quote Request — ${String(data.get('product') || 'Techarsh Products')} (${String(data.get('company') || data.get('name'))})`
+              : `Website Enquiry — ${String(data.get('name'))}`,
+          )
+          const body = encodeURIComponent(
+            [
+              `Name: ${data.get('name')}`,
+              `Email: ${data.get('email')}`,
+              data.get('company') ? `Company: ${data.get('company')}` : '',
+              data.get('country') ? `Country: ${data.get('country')}` : '',
+              data.get('product') ? `Product: ${data.get('product')}` : '',
+              data.get('quantity') ? `Quantity: ${data.get('quantity')}` : '',
+              files.length ? `Attachments to include: ${files.map((f) => f.name).join(', ')}` : '',
+              '',
+              String(data.get('message') || ''),
+            ]
+              .filter(Boolean)
+              .join('\n'),
+          )
+          setMailtoHref(`mailto:${company.salesEmail}?subject=${subject}&body=${body}`)
+        } else {
+          setMailtoHref(null)
+        }
       }}
     >
       <input type="hidden" name="kind" value={kind} />
@@ -206,16 +233,22 @@ export function InquiryForm({
 
       <div aria-live="polite">
         {state.status === 'received' && (
-          <p className="flex items-start gap-3 border border-primary/30 bg-secondary p-4 text-sm text-navy">
-            <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden />
-            {state.message}
-          </p>
+          <div className="flex flex-col gap-3 border border-primary/30 bg-secondary p-4 text-sm text-navy">
+            <p className="flex items-start gap-3">
+              <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden />
+              <span>{state.message}</span>
+            </p>
+            {mailtoHref && (
+              <a href={mailtoHref} className={buttonClass('navy', 'self-start')}>
+                Send via Email
+              </a>
+            )}
+          </div>
         )}
         {state.status === 'error' && <p className="text-sm text-destructive">{state.message}</p>}
       </div>
 
-      <button type="submit" disabled={pending} className={buttonClass('primary', 'self-start disabled:opacity-60')}>
-        {pending && <Loader2 className="size-4 animate-spin" aria-hidden />}
+      <button type="submit" className={buttonClass('primary', 'self-start')}>
         {kind === 'quote' ? 'Submit Request' : 'Send Message'}
       </button>
     </form>

@@ -1,0 +1,27 @@
+Options -MultiViews
+RewriteEngine On
+
+# 301 Redirect legacy techarsh.com .html pages to new routes
+Redirect 301 /about.html /about/
+Redirect 301 /contact.html /contact/
+Redirect 301 /history.html /about/
+Redirect 301 /team.html /about/
+Redirect 301 /testimonial.html /about/
+Redirect 301 /service-2.html /products/
+Redirect 301 /gallery.html /manufacturing/
+Redirect 301 /technicaldata.html /quality/
+Redirect 301 /transformerradiators.html /products/transformer-radiators/
+Redirect 301 /distributiontransformerradiators.html /products/transformer-radiators/
+Redirect 301 /powertransformerradiators.html /products/transformer-radiators/
+Redirect 301 /pressedsteelradiators.html /products/transformer-radiators/
+Redirect 301 /transformercomponents.html /products/
+Redirect 301 /corrugatedtanks.html /products/corrugated-tanks/
+Redirect 301 /copperjumpers.html /products/copper-jumpers/
+Redirect 301 /automobilesprings.html /products/automobile-springs/
+Redirect 301 /coilsprings.html /products/coil-springs/
+Redirect 301 /compressionsprings.html /products/compression-springs/
+Redirect 301 /spiralsprings.html /products/spiral-springs/
+Redirect 301 /torsionsprings.html /products/torsion-springs/
+
+# Custom 404 fallback
+ErrorDocument 404 /404.html
