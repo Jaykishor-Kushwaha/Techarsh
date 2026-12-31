@@ -1,4 +1,4 @@
-export const siteUrl = 'https://www.techarsh.com'
+export const siteUrl = 'https://techarsh.com'
 
 export const company = {
   name: 'TECHARSH',

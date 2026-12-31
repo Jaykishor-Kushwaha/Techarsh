@@ -34,7 +34,6 @@ export const metadata: Metadata = {
     images: [{ url: '/images/hero-radiators.png', width: 1600, height: 900, alt: 'Transformer radiators' }],
   },
   twitter: { card: 'summary_large_image' },
-  generator: 'v0.app',
   icons: {
     icon: [
       { url: '/icon-light-32x32.png', sizes: '32x32', type: 'image/png', media: '(prefers-color-scheme: light)' },

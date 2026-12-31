@@ -11,6 +11,36 @@ const nextConfig = {
       bodySizeLimit: '55mb',
     },
   },
+  async redirects() {
+    const legacy = [
+      ['/index.html', '/'],
+      ['/about.html', '/about'],
+      ['/contact.html', '/contact'],
+      ['/history.html', '/about'],
+      ['/team.html', '/about'],
+      ['/testimonial.html', '/about'],
+      ['/service-2.html', '/products'],
+      ['/gallery.html', '/manufacturing#facility'],
+      ['/technicaldata.html', '/quality'],
+      ['/transformerradiators.html', '/products/transformer-radiators'],
+      ['/distributiontransformerradiators.html', '/products/transformer-radiators'],
+      ['/powertransformerradiators.html', '/products/transformer-radiators'],
+      ['/pressedsteelradiators.html', '/products/transformer-radiators'],
+      ['/transformercomponents.html', '/products'],
+      ['/corrugatedtanks.html', '/products/corrugated-tanks'],
+      ['/copperjumpers.html', '/products/copper-jumpers'],
+      ['/automobilesprings.html', '/products/automobile-springs'],
+      ['/coilsprings.html', '/products/coil-springs'],
+      ['/compressionsprings.html', '/products/compression-springs'],
+      ['/spiralsprings.html', '/products/spiral-springs'],
+      ['/torsionsprings.html', '/products/torsion-springs'],
+    ]
+    return legacy.map(([source, destination]) => ({
+      source,
+      destination,
+      permanent: true,
+    }))
+  },
   async headers() {
     return [
       {
